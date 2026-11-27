@@ -29,7 +29,7 @@ test('Create cart, add product and verify response', async ({ request }) => {
                     Accept: 'application/json',
                 },
                 data: {
-                    product_id: '01M8EMX6Y43DWP02YWKGMPXAM5',
+                    product_id: '01M8EVRYHTJ760ZTPPZ45TVXH6',
                     quantity: 2,
                 },
             }

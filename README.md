@@ -91,13 +91,20 @@ npx playwright show-trace path/to/trace.zip
 │   └── SearchPage.ts
 ├── scripts/
 │   └── check.ts
+├── src/
+│   ├── profile-validator.ts
+│   └── ts-basics/
 ├── tests/
 │   ├── api_search.spec.ts
 │   ├── cart-api.spec.ts
+│   ├── drill/
+│   │   ├── flaky.spec.ts
+│   │   └── index.html
 │   ├── home.spec.ts
 │   ├── invalid_login.spec.ts
 │   ├── search.spec.ts
-│   └── search_ui_pom.spec.ts
+│   ├── search_ui_pom.spec.ts
+│   └── test_c1.spec.ts
 ├── .env.example
 ├── .gitignore
 ├── package.json
@@ -121,31 +128,34 @@ The test suite contains UI and API test cases.
 - Retrieve products and verify the response.
 - Create a cart and add a product.
 - Verify the response when requesting a nonexistent cart.
+- Search for products and verify both the number and content of matching results.
 
 Some API-dependent tests may be affected by availability or configuration issues on the external training API. These failures should be investigated and reported rather than hidden by weakening the assertions.
 
 ## Week 2 learning progress
 
-### Day 6 – TypeScript fundamentals
+### Day 6 – TypeScript fundamentals (23-24 November)
 
 - Practised TypeScript fundamentals.
 - Worked with types and basic validation.
 - Built a Profile Validator exercise.
+- Completed exercises for tuples, functions, objects, type aliases, union types, and optional chaining.
 
-### Day 7 – Playwright UI testing
+### Day 7 – Playwright UI testing (24-25 November)
 
 - Created UI tests using Playwright.
 - Practised locating elements and interacting with the application.
 - Added tests covering the homepage, product search, and invalid login.
+- Improved search assertions and configured tests to run with two workers.
 
-### Day 8 – Page Object Model and API testing
+### Day 8 – Page Object Model and API testing (25-26 November)
 
 - Introduced the Page Object Model to separate page interactions from test logic.
 - Created a `SearchPage` class to organise search-page locators and actions.
 - Used the Playwright API request fixture to retrieve products.
 - Asserted the response status and product data.
 
-### Day 9 – API testing, Trace Viewer, and test suites
+### Day 9 – API testing, Trace Viewer, and test suites (26 November)
 
 - Created cart API tests covering cart creation, adding a product, and handling a nonexistent cart.
 - Used `try/finally` to ensure that a created cart is cleaned up after the test.
@@ -153,6 +163,14 @@ Some API-dependent tests may be affected by availability or configuration issues
 - Distinguished a test assertion problem from an application or environment problem.
 - Ran the test suite and investigated failures.
 - Reported the external API availability issue to the trainer.
+- Configured Chromium tracing for test debugging.
+
+### Day 10 – API/UI regression coverage and flaky tests (27 November)
+
+- Added a POM-based API/UI search regression test that verifies the pliers result count and product names.
+- Updated cart API coverage with response and cart verification assertions.
+- Created a flaky-test drill page and Playwright test.
+- Replaced timing-dependent behavior with Playwright's `expect(...).toHaveText(...)` assertion.
 
 ## API availability note
 
