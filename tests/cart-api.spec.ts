@@ -3,18 +3,34 @@ import { test, expect } from '@playwright/test';
 import { json } from 'stream/consumers';
 
 test('Create cart, add product and verify response', async ({ request }) => {
-    // Create a new cart
-    const cartResponse = await request.post(
-        'https://api.practicesoftwaretesting.com/carts',
+    // Get a real product id instead of hard-coding one
+    const productsResponse = await request.get(
+        'https://api.practicesoftwaretesting.com/products',
         {
             headers: {
                 Accept: 'application/json',
             },
         }
     );
-    console.log('Status:', cartResponse.status());
-    console.log('Response:', await cartResponse.text());
-    expect(cartResponse.status()).toBe(201);
+    expect(productsResponse.status()).toBe(200);
+    const products = await productsResponse.json();
+    const productId = products.data[0].id;
+    const productName = products.data[0].name;
+
+    let cartId: string | undefined;
+    try {
+        // Create a new cart
+        const cartResponse = await request.post(
+            'https://api.practicesoftwaretesting.com/carts',
+            {
+                headers: {
+                    Accept: 'application/json',
+                },
+            }
+        );
+        console.log('Status:', cartResponse.status());
+        console.log('Response:', await cartResponse.text());
+        expect(cartResponse.status()).toBe(201);
 
         const cartData = await cartResponse.json();
         cartId = cartData.id;
@@ -34,7 +50,6 @@ test('Create cart, add product and verify response', async ({ request }) => {
                 },
             }
         );
-
         expect(productResponse.status()).toBe(200);
 
         const verifyResponse = await request.get(
