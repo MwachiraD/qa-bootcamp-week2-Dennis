@@ -1,7 +1,21 @@
 
 import { test, expect } from '@playwright/test';
+import { json } from 'stream/consumers';
 
 test('Create cart, add product and verify response', async ({ request }) => {
+    
+    // Get a real product id instead of hard-coding one
+    const productsResponse = await request.get(
+        'https://api.practicesoftwaretesting.com/products',
+        {
+            headers: {
+                Accept: 'application/json',
+            },
+        }
+    );
+    expect(productsResponse.status()).toBe(200);
+    const products = await productsResponse.json();
+    const productId = products.data[0].id;
     // Create a new cart
     const cartResponse = await request.post(
         'https://api.practicesoftwaretesting.com/carts',
@@ -29,7 +43,7 @@ test('Create cart, add product and verify response', async ({ request }) => {
                     Accept: 'application/json',
                 },
                 data: {
-                    product_id: '01M8EVRYHTJ760ZTPPZ45TVXH6',
+                    product_id: productId,
                     quantity: 2,
                 },
             }
@@ -40,7 +54,7 @@ test('Create cart, add product and verify response', async ({ request }) => {
         expect(verifyResponse.status()).toBe(200);
 
         const verifyData = await verifyResponse.json();
-        expect(verifyData.cart_items[0].quantity).toBe(3);
+        expect(verifyData.cart_items[0].quantity).toBe(2);
         expect(verifyData.cart_items[0].product.name).toBe('Combination Pliers');
         console.log('Add product response:', await productResponse.text());
         expect(productResponse.status()).toBe(200);
